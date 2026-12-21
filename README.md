@@ -6,6 +6,8 @@ Upstream methodology and the stock skills are Lauren Tan's pstack ([@poteto](htt
 
 On Pi, invoke a skill with `/skill:<name>`. Example: `/skill:poteto-mode`.
 
+Machine, forge, and runtime patches are in [`CUSTOMIZING.md`](CUSTOMIZING.md).
+
 ## Day to day
 
 You do not need to memorize the 60 stock skills.
