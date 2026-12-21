@@ -47,20 +47,14 @@ If a POST can fail, append the same JSON to a local log. Drain that log when the
 
 Agents on this computer share one Tailscale node. Do not create a second hostname on a node that is already online.
 
-If `tailscale status` shows an online node, skip install. Read the hostname from `tailscale status`. Read the IPv4 address from `tailscale ip -4`. Give the user both URLs:
+If `tailscale status` shows an online node, read the hostname from `tailscale status`. Read the IPv4 address from `tailscale ip -4`. Give the user both URLs:
 
 - `http://<hostname>.<tailnet>.ts.net:<port>`
 - `http://<100.x.x.x>:<port>`
 
 Use HTTP. Do not add HTTPS unless the user asks.
 
-If Tailscale is not installed, install it:
-
-```
-curl -fsSL https://tailscale.com/install.sh | sudo sh
-```
-
-Then start the node with a short hostname:
+If `tailscale` is on PATH and the node is not online, start it:
 
 ```
 sudo tailscale up --hostname=<short-name> --accept-dns=false --ssh=false
@@ -72,6 +66,8 @@ After the node is online, confirm with `tailscale status` and `tailscale ip -4`.
 Probe `http://<100.x.x.x>:<port>/` and expect HTTP 200.
 
 If the login URL expires, run `tailscale up` again and send the new URL.
+
+If `tailscale` is not on PATH, give the user the local bind and stop.
 
 ## Handle the webhook wake
 
