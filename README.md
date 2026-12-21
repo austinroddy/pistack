@@ -6,9 +6,11 @@ Upstream methodology and the stock skills are Lauren Tan's pstack ([@poteto](htt
 
 On Pi, invoke a skill with `/skill:<name>`. Example: `/skill:poteto-mode`.
 
+Machine, forge, and runtime patches are in [`CUSTOMIZING.md`](CUSTOMIZING.md).
+
 ## Day to day
 
-You do not need to memorize the 59 stock skills: 24 `principle-*` skills and 35 workflow skills.
+You do not need to memorize the 60 stock skills.
 
 1. **Setup, once.** `/skill:setup-pstack` writes `~/.pi/agent/pstack-models.md`. Every role reads that file when it picks a model.
 2. **Optional prep.** `/skill:reframe` names the real problem, `/skill:sharpen` deepens the prompt, or `/skill:in-your-own-words` checks that the goal was understood.
