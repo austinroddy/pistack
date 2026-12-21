@@ -14,4 +14,4 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
 
-Never edit a skill inside an installed package copy, and never edit a stock pistack skill to add your own. Before approval, show its destination, `custom-skills/<skill>/`, `.pi/skills/<skill>/`, or `~/.pi/agent/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
+Never edit a skill inside an installed package copy. Before approval, show its destination, `.pi/skills/<skill>/` or `~/.pi/agent/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.

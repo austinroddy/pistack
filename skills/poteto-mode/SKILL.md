@@ -103,16 +103,7 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
-## Custom skills
-
-A skill the user added is a first-class peer of the stock skills in this pack. Do not edit a stock skill to register one. Discover custom skills by reading `name` and `description` from `SKILL.md` frontmatter in:
-
-- `custom-skills/` next to this pack's `skills/` directory
-- `~/.pi/agent/skills/`
-- `~/.agents/skills/`
-- `.pi/skills/` and `.agents/skills/` from the working directory up to the git root
-
-When a description matches the task, read that `SKILL.md` and follow it the same way you follow a stock skill. When you are unsure which skill fits, run **ask-pistack** and stop after it names one.
+Skills Pi has already loaded from `~/.pi/agent/skills/` and `.pi/skills/` are available alongside this pack. When one fits the task, follow it the same way you follow a bundled skill.
 
 ## Playbooks
 
