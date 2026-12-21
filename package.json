@@ -1,0 +1,10 @@
+{
+  "name": "pistack",
+  "version": "0.1.0",
+  "description": "pstack for the Pi agent harness, with a drop-in seam for custom skills.",
+  "license": "MIT",
+  "keywords": ["pi-package", "pistack", "poteto-mode"],
+  "pi": {
+    "skills": ["./skills", "./custom-skills"]
+  }
+}
