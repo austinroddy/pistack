@@ -35,7 +35,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install with `pi install` from a checkout of this package, or symlink `skills/` and `custom-skills/` into `~/.pi/agent/skills/` as the README describes.
+1. Install with `pi install` from a checkout of this package, or symlink `skills/` into `~/.pi/agent/skills/` as the README describes.
 2. Run [`/skill:setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes `~/.pi/agent/pstack-models.md`. Skills read that file when they pick a model. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/skill:poteto-mode`, a goal, and a check that can pass or fail.
 
@@ -43,7 +43,7 @@ Installing changes nothing until the user invokes a skill. Only `/skill:setup-ps
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
-pistack runs on Pi. Delegates are child `pi` processes with a `--model` from `~/.pi/agent/pstack-models.md`. Invoke a skill with `/skill:<name>`. Personal skills dropped in `custom-skills/` or `~/.pi/agent/skills/` are peers of the stock skills. `/skill:ask-pistack` names which one fits.
+pistack runs on Pi. Delegates are child `pi` processes with a `--model` from `~/.pi/agent/pstack-models.md`. Invoke a skill with `/skill:<name>`. Skills Pi has already loaded from `~/.pi/agent/skills/` and `.pi/skills/` are available alongside this pack.
 
 ## Start a task with `/poteto-mode`
 
@@ -93,7 +93,6 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/poteto-help` |
-| Ask which skill fits, including one dropped into `custom-skills/` | [`/ask-pistack`](../ask-pistack/SKILL.md) |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
 
@@ -110,7 +109,6 @@ Not in pistack:
 
 - There is no separate deslop command or UI control plugin. Use **unslop** before commit, and a project `verify-*` skill to drive the app.
 - Pi has no loop command. Repeat the check until the predicate holds.
-- Personal skills belong in `custom-skills/` or `~/.pi/agent/skills/`. `/skill:ask-pistack` routes across stock and custom skills.
 
 ## Playbooks and principles
 
@@ -151,7 +149,7 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 - `/poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.
 
-Drop the resulting skill in `custom-skills/` or `~/.pi/agent/skills/` so stock pistack stays untouched.
+Drop the resulting skill in `~/.pi/agent/skills/` or `.pi/skills/` so the stock pack stays untouched.
 
 ## Reply
 

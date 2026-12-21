@@ -2,7 +2,7 @@
 
 **You own the skill's voice.**
 
-1. Write a directory containing `SKILL.md` with `name` and `description` frontmatter. `name` matches the directory. Put a personal skill in `custom-skills/` or `~/.pi/agent/skills/`. Do not edit a stock pistack skill.
+1. Write a directory containing `SKILL.md` with `name` and `description` frontmatter. `name` matches the directory. Put a personal skill in `~/.pi/agent/skills/` or `.pi/skills/`. Do not edit a stock skill in this pack.
 2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.

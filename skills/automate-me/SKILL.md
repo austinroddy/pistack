@@ -14,7 +14,7 @@ This skill orchestrates an inline mining pass (see step 1), a `SKILL.md` you wri
 
 ### 0. Check for an existing skill
 
-Look recursively for `.pi/skills/**/*-mode/SKILL.md`, `~/.pi/agent/skills/**/*-mode/SKILL.md`, and `custom-skills/**/*-mode/SKILL.md` matching the user's handle. If one exists, confirm intent with a question in the chat (unless they already said "update my skill" or similar):
+Look recursively for `.pi/skills/**/*-mode/SKILL.md` and `~/.pi/agent/skills/**/*-mode/SKILL.md` matching the user's handle. If one exists, confirm intent with a question in the chat (unless they already said "update my skill" or similar):
 
 - Update the existing skill (default for repeat runs)
 - Start fresh (rare, ask why before doing it)
@@ -66,7 +66,7 @@ The **poteto-mode** skill shows the shape. Read it for granularity. Don't copy i
 
 Author the skill yourself as a directory containing `SKILL.md`. Do not edit a stock pistack skill. Placement:
 
-- Path: preserve an existing mode skill's directory. For a new mode, default to `~/.pi/agent/skills/<handle>-mode/SKILL.md`. Use `custom-skills/<handle>-mode/SKILL.md` in a pistack checkout when the user wants it beside the stock pack, or `.pi/skills/<handle>-mode/SKILL.md` when it should travel with the project.
+- Path: preserve an existing mode skill's directory. For a new mode, default to `~/.pi/agent/skills/<handle>-mode/SKILL.md`, or `.pi/skills/<handle>-mode/SKILL.md` when it should travel with the project.
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: `name` and `description` are required. `name` is lowercase letters, numbers, and hyphens, at most 64 characters, and matches the directory. Keep `description` as one YAML scalar of at most 1024 characters. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
@@ -99,6 +99,6 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 ## When not to use
 
-- User wants a task-specific skill (not working conventions): write that `SKILL.md` alone, no mining required. Put it in `custom-skills/` or `~/.pi/agent/skills/`.
+- User wants a task-specific skill (not working conventions): write that `SKILL.md` alone, no mining required. Put it in `~/.pi/agent/skills/` or `.pi/skills/`.
 - User wants to capture one narrow workflow (e.g. "how I write commit messages"). That's a regular skill, not a mode skill.
 

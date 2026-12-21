@@ -9,11 +9,3 @@ Upstream
 The stock skill names, playbooks, and methodology are pstack's.
 Mechanical edits adapt paths and delegation to Pi.
 See the repository README for how to sync a later upstream tree.
-
-Router
-  Matt Pocock
-  ask-matt, the "ask which skill fits, then stop" router pattern
-  https://github.com/mattpocock/skills
-  pistack does not include his other skills.
-  ask-pistack uses that pattern and discovers skills from SKILL.md
-  frontmatter instead of a hand-written map.
